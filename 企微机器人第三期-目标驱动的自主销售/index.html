@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企微机器人第三期 · 目标驱动的自主销售｜产品设计与落地规划</title>
+<style>
+*{box-sizing:border-box}
+body{
+ --bg:var(--background,#f7f9fb);--ink:var(--foreground,#152735);--soft:var(--muted-foreground,#536779);
+ --paper:var(--card,#fff);--line:var(--border,#dbe3ea);--wash:var(--muted,#edf2f6);--r:var(--radius,16px);
+ --teal:var(--chart-1,#007666);--blue:var(--chart-2,#285eb8);--gold:var(--chart-3,#ad590b);--plum:var(--chart-4,#7a51ae);--red:var(--chart-5,#b4414c);
+ --a:var(--teal);--tint:color-mix(in srgb,var(--teal) 8%,var(--paper));--trace:color-mix(in srgb,var(--soft) 55%,var(--paper));
+ margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font-sans,-apple-system),BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ -webkit-font-smoothing:antialiased;overflow-wrap:anywhere
+}
+@media(prefers-color-scheme:dark){
+ body{--bg:var(--background,#111a20);--ink:var(--foreground,#ecf4f6);--soft:var(--muted-foreground,#a6b9c5);--paper:var(--card,#19262d);--line:var(--border,#31434e);--wash:var(--muted,#23343e);--teal:var(--chart-1,#55d6b7);--blue:var(--chart-2,#8fb9ff);--gold:var(--chart-3,#f5b75f);--plum:var(--chart-4,#c3a6ff);--red:var(--chart-5,#ff929b)}
+}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;line-height:1.45}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ring,var(--blue));outline-offset:3px}
+button:not(:disabled):hover{background-color:var(--accent,var(--wash));color:var(--accent-foreground,var(--ink))}
+button:disabled{opacity:.42;cursor:default}
+h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3,strong,b{font-weight:650}h1,h2,h3{line-height:1.33;letter-spacing:-.025em}
+h1{font-size:clamp(24px,3.4vw,39px);margin:14px 0 7px}h2{font-size:clamp(20px,2.3vw,27px)}h3{font-size:17px}
+small,.small{font-size:12px;line-height:1.65;color:var(--soft)}p{color:var(--soft)}.lead{font-size:15px}.mono,.index{font:600 12px/1.4 var(--font-mono,ui-monospace),monospace;letter-spacing:.06em}
+svg{display:block;flex-shrink:0}.ico{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row,.brand,.legend,.chip,.navbtn,.cta,.mark,.topic,.pageend,.badge,.mini,.section-label{display:flex;align-items:center;gap:8px}
+.between,.pageend,.mast{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.blue{--a:var(--blue)}.teal{--a:var(--teal)}.gold{--a:var(--gold)}.plum{--a:var(--plum)}.red{--a:var(--red)}
+.index,.accent{color:var(--a)}.dot{display:inline-block;width:8px;height:8px;flex:none;background:var(--a);border-radius:50%}
+.mark{display:inline-flex;color:var(--a);justify-content:center;background:color-mix(in srgb,var(--a) 10%,var(--paper));border-radius:10px;width:36px;height:36px;flex:none}
+.mark.big{width:44px;height:44px;border-radius:13px}.big .ico{width:25px;height:25px}
+.brand{font-size:13px;font-weight:600;letter-spacing:.03em}.brand .ico{width:26px;height:26px;color:var(--teal);stroke-width:2}
+.chip,.badge{display:inline-flex;width:fit-content;padding:4px 10px;border-radius:8px;color:var(--a);font-size:12px;font-weight:600;line-height:1.5;background:color-mix(in srgb,var(--a) 9%,var(--paper))}
+.badge{background:var(--wash);color:var(--soft)}.mast{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{padding-block:14px 17px}.solo header{padding-block:28px 21px}
+.solo header,.solo nav,.solo .page,.solo footer{padding-inline:clamp(16px,5vw,98px)}
+.print,.outline{padding:7px 12px;color:var(--soft);font-size:13px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.print{display:none}.solo .print{display:flex}.print .ico,.outline .ico,.cta .ico{width:16px;height:16px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line);background:var(--paper)}
+.navbtn{position:relative;font-size:14px;font-weight:550;justify-content:center;min-width:0;padding:14px 2px;color:var(--soft);border-radius:0}
+.navbtn .ico{width:18px;height:18px}.navbtn[aria-pressed=true]{color:var(--teal);background:linear-gradient(transparent,var(--tint));font-weight:680}
+.navbtn[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:12%;width:76%;height:3px;border-radius:3px;background:var(--teal)}
+.page{padding-block:23px 16px;display:none}.page.on{display:block}
+.section-label{gap:12px;margin-bottom:7px}.section-label .index{border-right:1px solid var(--line);padding-right:12px}
+.subtitle{font-size:14px;margin-bottom:18px}.box,.hint{background:var(--paper);border-radius:var(--r);border:1px solid var(--line);padding:clamp(16px,2.1vw,26px);min-width:0}
+.hint{display:flex;align-items:flex-start;gap:12px;font-size:14px;background:color-mix(in srgb,var(--a) 6%,var(--paper));border-color:color-mix(in srgb,var(--a) 21%,var(--line));padding:16px;margin-top:16px}
+.hint .ico{color:var(--a);margin-top:2px}.hint p{color:var(--ink)}.hint strong{color:var(--a)}
+.grid,.cols,.arch,.sim,.boxgrid{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>*{min-width:0}.top{margin-top:16px}.arch{grid-template-columns:minmax(0,1.86fr) minmax(285px,1fr);align-items:stretch}
+.board{background-color:var(--paper);background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) .85px,transparent .9px);background-size:15px 15px}
+.figurehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.figurehead b{font-size:14px}.legend{gap:15px;color:var(--soft);font-size:12px;flex-wrap:wrap}.legend .row{gap:5px}
+.graph{position:relative;padding:0 30px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.node{background:var(--paper);border:1px solid color-mix(in srgb,var(--a) 42%,var(--line));border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;text-align:center;font-size:14px;line-height:1.45}
+.node>.ico{color:var(--a);margin:0 0 3px;width:20px;height:20px}.node small{line-height:1.45}
+.core{width:84%;margin:auto;display:flex;position:relative;flex-direction:row;justify-content:flex-start;text-align:left;padding:12px 16px;gap:12px;min-height:72px}
+.core b{display:block;font-size:15px}.core small{display:block}.core .index{margin-left:auto;opacity:.9}
+.core[aria-pressed=true]{outline:2px solid var(--a);outline-offset:2px;background:color-mix(in srgb,var(--a) 7%,var(--paper))}
+.join{display:block;width:100%;height:31px;overflow:visible;color:var(--trace)}.down{width:100%;height:26px;position:relative}
+.down:before{content:"";position:absolute;left:50%;top:0;bottom:4px;border-left:1.5px solid var(--trace)}
+.down:after{content:"";position:absolute;bottom:1px;left:calc(50% - 3.5px);border-top:6px solid var(--trace);border-inline:4px solid transparent}
+.rail{position:absolute;right:0;width:calc(8% + 27px);border-right:1.5px dashed var(--teal);border-top:1.5px dashed var(--teal);border-radius:0 11px 0 0;pointer-events:none;color:var(--teal)}
+.rail:after{content:"";position:absolute;top:-4.6px;left:0;border-right:6px solid var(--teal);border-block:4px solid transparent}
+.rail span{background:var(--paper);writing-mode:vertical-rl;position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:11px;letter-spacing:.1em;padding:7px 1px;font-weight:550}
+.bottomrail{position:relative;height:17px;margin-left:calc((100% - 30px - 20px)/6);border:1.5px dashed var(--teal);border-radius:0 0 10px 10px;border-top:0}.bottomrail:before,.bottomrail:after{content:"";position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--teal)}.bottomrail:before{left:39%}.bottomrail:after{left:78%}
+.figcap{text-align:center;color:var(--soft);font-size:12px;margin-top:13px}
+.inspector{display:flex;flex-direction:column;gap:17px}
+.inspector h3{font-size:20px}.tagline{font-size:12px;color:var(--a);font-weight:620;letter-spacing:.055em;margin-bottom:3px}
+.spec{display:grid;gap:14px}.spec dt,.label{color:var(--soft);font-size:12px;font-weight:550;margin-bottom:3px}.spec dd{font-size:14px;line-height:1.65}
+.divider{border-top:1px solid var(--line);padding-top:15px}.inspector .note{margin-top:auto;background:var(--wash);border-radius:var(--r);padding:16px;font-size:14px}
+.note strong{display:block}.note p{font-size:13px;margin-top:6px}
+.pageend{margin-top:18px;gap:14px;flex-wrap:wrap}.cta{padding:10px 15px;border-radius:10px;background:var(--primary,var(--ink));color:var(--primary-foreground,var(--paper));font-size:14px;font-weight:590}
+.pageend .cta{margin-left:auto}.cta .ico{width:17px;height:17px}footer{color:var(--soft);font-size:12px;line-height:1.7;padding-block:13px 24px;border-top:1px solid var(--line)}
+.options{display:flex;gap:6px;flex-wrap:wrap}.option{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--paper);color:var(--soft);font-size:14px}
+.option[aria-pressed=true]{color:var(--teal);border-color:var(--teal);background:var(--tint);font-weight:630}
+.target-grid{grid-template-columns:1fr 1fr;align-items:stretch}.target-grid .box h3,.headline{margin-bottom:16px}
+.goal-picker{display:grid;gap:10px;margin-top:11px}.goal-card{border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;gap:12px;text-align:left;padding:14px}
+.goal-card small{display:block;margin-top:2px}.radio{width:16px;height:16px;flex:none;border:1px solid var(--trace);border-radius:50%}
+.goal-card[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}.goal-card[aria-pressed=true] .radio{border:5px solid var(--teal)}
+.setting{margin-top:19px}.setting strong{font-size:14px}.setting p{margin-top:6px;font-size:13px}.setting select{padding:8px 28px 8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:9px;min-width:100px;font-size:13px}
+.steps{margin-top:12px;display:flex;flex-direction:column;gap:0}.step{display:flex;gap:13px;align-items:flex-start;position:relative;padding:0 0 16px}
+.step:last-child{padding-bottom:0}.step:not(:last-child):after{content:"";position:absolute;top:26px;bottom:0;left:12px;border-left:1px dashed var(--trace)}
+.step i{width:25px;height:25px;flex-shrink:0;border-radius:50%;color:var(--a);background:color-mix(in srgb,var(--a) 11%,var(--paper));text-align:center;font:600 12px/25px var(--font-mono,monospace)}
+.step strong{font-size:14px;line-height:1.6}.step p{font-size:13px;margin-top:2px}.rolegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rolegrid h3{font-size:15px;margin:9px 0 6px}.rolegrid p{font-size:13px}.topic{font-size:13px;color:var(--a);font-weight:600}
+.flowgrid{grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);align-items:stretch}
+.flowline{display:grid;grid-template-columns:1.3fr minmax(54px,.41fr) 1fr;align-items:stretch;position:relative}
+.flowline .node{padding:11px 8px;min-height:62px}.flowline .node small{display:block}.flowline .node b{font-size:14px}
+.flowline .node:not(.hit){border-color:var(--line);color:var(--soft);background:var(--paper)}
+.flowline .hit{background:color-mix(in srgb,var(--a) 7%,var(--paper));border:1.6px solid var(--a)}
+.flowline .hit b{color:var(--a)}.flowline .result{border-style:dashed}
+.linkR{display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:11px;position:relative}
+.linkR:before{content:"";height:1px;width:100%;background:currentColor}.linkR:after{content:"";position:absolute;right:0;border-left:6px solid currentColor;border-block:4px solid transparent}
+.linkR span{position:absolute;bottom:52%;white-space:nowrap}.linkR.hitlink,.flowline .down.hitlink{color:var(--a);--trace:var(--a)}
+.flowline .down{height:30px;color:var(--soft)}.down span{position:absolute;left:calc(50% + 7px);font-size:11px;top:5px;white-space:nowrap}
+.example{border-left:3px solid var(--a);padding:2px 0 2px 13px;font-size:15px;font-weight:570}.example p{font-size:13px;font-weight:450}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:18px 0}
+.stop{display:flex;align-items:center;flex-direction:column;position:relative;gap:5px;min-width:0;font-size:13px;border-radius:9px;padding:5px 0 8px}
+.stop:before{content:"";position:absolute;height:2px;background:var(--line);width:100%;left:-50%;top:20px}.stop:first-child:before{display:none}
+.stop i{z-index:1;border-radius:50%;width:31px;height:31px;border:1px solid var(--line);background:var(--paper);color:var(--soft);font:600 12px/29px var(--font-mono,monospace)}
+.stop.past i{color:var(--teal);border-color:var(--teal);background:var(--tint)}.stop.past:before,.stop[aria-pressed=true]:before{background:var(--teal)}
+.stop[aria-pressed=true] i{background:var(--teal);color:var(--paper);border-color:var(--teal);box-shadow:0 0 0 4px var(--tint)}
+.stop[aria-pressed=true]{color:var(--teal);font-weight:640}.stop .mono{font-size:11px;color:var(--soft)}
+.sim{grid-template-columns:1.03fr 1fr;align-items:stretch}
+.chat{background:var(--wash);display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chat-top{padding:16px;background:var(--paper);border-bottom:1px solid var(--line)}.chat-top strong{font-size:14px}.chat-body{display:grid;align-content:start;gap:13px;padding:17px;flex:1}
+.bubble{width:fit-content;max-width:91%;background:var(--paper);border:1px solid var(--line);padding:11px 14px;border-radius:3px 14px 14px 14px;font-size:14px}
+.bubble.me{justify-self:end;border-radius:14px 3px 14px 14px;background:color-mix(in srgb,var(--teal) 13%,var(--paper));border-color:color-mix(in srgb,var(--teal) 20%,var(--paper))}
+.event{text-align:center;font-size:12px;color:var(--soft);line-height:1.55}.chat-bottom{border-top:1px solid var(--line);padding:13px 17px;font-size:12px;color:var(--soft)}
+.status{display:grid;gap:14px}.status h3{font-size:18px}.status p,.status dd{font-size:14px}.task{display:flex;gap:8px;align-items:baseline;font-size:14px}.task s{color:var(--soft)}.task .chip{padding:2px 7px;flex:none}
+.side-note{border-top:1px solid var(--line);padding-top:12px}.scenario{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.scenario strong{font-size:13px}
+.sim-control{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:15px}.sim-control .small{margin-right:auto}
+.maprow{display:grid;grid-template-columns:minmax(0,.93fr) 26px minmax(0,1.18fr) minmax(0,1.45fr);align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.maprow p{font-size:13px}.maprow .ico{width:17px;color:var(--teal)}.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:17px}
+.road .box{border-top:3px solid var(--a);display:flex;flex-direction:column;gap:9px}.road p{font-size:14px}.road .divider{margin-top:auto;font-size:13px}
+.measure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.measure .item{border-left:2px solid var(--a);padding-left:13px}.measure b{font-size:14px}.measure p{font-size:13px}
+details{margin-top:15px}summary{font-size:14px;font-weight:620;cursor:pointer}details p{margin-top:9px;font-size:13px}
+.print-append{display:none}
+@media(min-width:1250px){.arch{grid-template-columns:1.8fr 1fr}.node{padding-block:15px}.core{min-height:78px}.inspector{gap:21px}.inspector .spec{gap:19px}.inspector .spec dd{font-size:15px}}
+@media(max-width:860px){
+ .arch,.flowgrid{grid-template-columns:1fr}.arch .inspector,.flowgrid .inspector{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ .inspector>.row,.inspector>.example,.inspector>.tagline{grid-column:1/-1}.inspector .divider{padding-top:0;border:0}.inspector .note{margin:0}
+ .rolegrid,.road{gap:10px}.road .box{padding:16px}.target-grid{grid-template-columns:1fr}.goal-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.goal-card{display:block;padding:12px}.goal-card .radio{display:none}
+}
+@media(max-width:640px){
+ .solo header,.solo nav,.solo .page,.solo footer{padding-inline:14px}.solo header{padding-block:17px 15px}.brand{font-size:12px}.lead{font-size:14px}
+ .navbtn{flex-direction:column;gap:5px;font-size:12px;padding:10px 0}.navbtn .ico{width:17px;height:17px}
+ .print{font-size:0;gap:0;padding:6px}.page{padding-block:18px 14px}.section-label{gap:9px}.section-label .index{padding-right:9px}.subtitle{font-size:13px;margin-bottom:14px}
+ .sim,.rolegrid,.road,.cols,.measure,.arch .inspector,.flowgrid .inspector{grid-template-columns:1fr}
+ .rolegrid,.road{gap:12px}.graph{padding-right:16px}.rail{width:calc(8% + 14px)}.rail span{font-size:10px;right:-8px}.bottomrail{margin-left:calc((100% - 16px - 12px)/6)}.bottomrail:before{left:38%}.bottomrail:after{left:76%}
+ .three{gap:6px}.three .node{padding:11px 2px;font-size:13px}.three .node small{font-size:11px}.three .ico{width:18px;height:18px}
+ .core{gap:8px;padding:11px 10px;width:86%}.core b{font-size:14px}.core small{font-size:12px}.core .index{display:none}.core .mark{width:30px;height:30px}
+ .legend{gap:10px}.figurehead{margin-bottom:14px}.join{height:24px}.headline{margin-bottom:12px}.figcap{text-align:left}.pageend .small{flex-basis:100%}
+ .goal-picker{grid-template-columns:1fr}.goal-card{display:flex}.goal-card .radio{display:block}.goal-card .grow{font-size:14px}
+ .flowline{grid-template-columns:minmax(0,1.21fr) 42px minmax(0,1fr)}.flowline .node{padding:9px 5px}.flowline .node b{font-size:13px}.flowline .node small{font-size:11px}.flowline .linkR,.flowline .down span{font-size:10px}
+ .timeline{margin:14px 0}.stop{font-size:12px}.option{padding:8px 10px;font-size:13px}.maprow{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:6px;font-size:13px}.maprow p{grid-column:1/-1;font-size:12px}
+ .chat-body{padding:16px}.sim-control{flex-wrap:wrap}.sim-control .small{flex-basis:100%}.box h3{font-size:16px}.mast .mono{display:none}
+}
+@media(max-width:350px){.three .node small{display:none}.core .mark{display:none}.navbtn{font-size:11px}.stop{font-size:11px}.section-label h2{font-size:18px}.flowline{grid-template-columns:1.1fr 34px 1fr}.status .chip{font-size:11px}}
+@page{size:A4;margin:13mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{--bg:#fff;--paper:#fff;--ink:#152735;--line:#dbe3ea;--soft:#536779;--teal:#007666;--gold:#ad590b;--blue:#285eb8;--plum:#7a51ae;--wash:#edf2f6;font-size:12px}
+ .solo header,.solo .page,.solo footer{padding:0}.page,.print-append{display:block!important}.page+.page,.print-append{break-before:page}
+ nav,.pageend,.print,.solo .print,.sim-control,.figcap,.screenonly,footer{display:none!important}
+ .solo header,header{padding:0 0 18px}h1{font-size:25px}h2{font-size:21px}.arch,.flowgrid,.sim,.target-grid{display:grid;grid-template-columns:1.42fr 1fr;gap:12px}
+ .sim,.target-grid{grid-template-columns:1fr 1fr}.arch .inspector,.flowgrid .inspector{display:flex;gap:12px}.box{padding:16px}.chat{padding:0}
+ .spec dd,.hint,.road p,.maprow,.node,.core b,.goal-card,.status dd,.bubble,.step strong,.rolegrid h3,.flowline .node b{font-size:12px}
+ .label,.maprow p,.node small,.core small,.rolegrid p,.note p,.step p,.road .divider,.measure p{font-size:11px}
+ .road,.rolegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.goal-picker{grid-template-columns:1fr}.goal-card{padding:10px}
+ .print-append .maprow{grid-template-columns:.7fr 1fr 2fr}.page .box,.step,.maprow{break-inside:avoid}.inspector h3,.box h3{font-size:15px}
+ .graph{padding-right:20px}.rail{width:calc(8% + 18px)}.core{padding:10px;gap:8px}.core .index{display:none}.hint{margin-top:12px}.section-label{margin-top:4px}
+}
+nav{grid-template-columns:repeat(6,minmax(0,1fr))}.section-label .index{white-space:nowrap}
+.goal-picker{grid-template-columns:1fr}.goal-card{display:flex}.goal-card .radio{display:block}
+.goal-card{padding:10px 12px}.target-grid .box h3{margin-bottom:9px}
+.barline{display:grid;grid-template-columns:45px 1fr 58px;gap:9px;align-items:center;margin:8px 0;font-size:13px}
+.barline b{text-align:right;font-variant-numeric:tabular-nums}.track{height:11px;border-radius:5px;background:var(--wash)}
+.fill{display:block;border-radius:5px;background:var(--a);height:100%}.chartset{display:grid;gap:16px}
+.chartset .label{font-size:13px;color:var(--ink);font-weight:600}
+.scoregrid{align-items:stretch;grid-template-columns:1.15fr 1fr}.scoregrid .spec{gap:10px}
+.sprint{display:grid;grid-template-columns:112px 24px 1fr;gap:12px;position:relative;padding-bottom:19px}
+.sprint .index{padding-top:5px}.sprint:not(:last-child):before{content:"";position:absolute;height:100%;top:12px;left:135px;border-left:2px solid var(--line)}
+.sprint i{height:14px;width:14px;margin:5px;border-radius:50%;position:relative;background:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 12%,var(--paper))}
+.sprint p{font-size:14px}.sprint:last-child{padding:0}.sprint b{font-size:15px}
+@media(max-width:740px){.scoregrid{grid-template-columns:1fr}.navbtn{flex-direction:column;gap:4px;font-size:12px;padding:9px 0}}
+@media(max-width:540px){nav{grid-template-columns:repeat(3,1fr)}.navbtn{flex-direction:row;gap:6px;padding:11px 0}.navbtn .ico{width:16px;height:16px}.sprint{grid-template-columns:19px 1fr;column-gap:10px;row-gap:0}.sprint .index{grid-area:1/2;padding:0 0 3px}.sprint i{grid-area:1/1;margin:2px}.sprint div{grid-area:2/2}.sprint:not(:last-child):before{left:8px}.goal-card .radio{width:14px;height:14px}.goal-card{gap:8px}.section-label h2{font-size:18px}}
+@media print{
+ .scoregrid{grid-template-columns:1.15fr 1fr}.scoregrid .spec dd,.sprint p,.sprint b{font-size:12px}.sprint{padding-bottom:12px}
+ .sprint .index{font-size:11px}.chartset{gap:10px}.maprow{padding-block:8px}details{display:none}
+ .goal-card{padding:7px 9px}.goal-picker{gap:5px}.option{padding:5px 8px;font-size:12px}
+ .road{margin-bottom:11px}.rail{top:27%!important}.rolegrid .box{padding:12px}.figurehead{margin-bottom:11px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="logo" viewBox="0 0 24 24"><path d="M13 3H6a4 4 0 0 0-4 4v7a4 4 0 0 0 4 4v4l5-4h3a4 4 0 0 0 4-4v-2"/><path d="m7 13 4-4 3 3 8-9m-6 0h6v6"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 9-9m-4 0h4v4"/></symbol>
+<symbol id="flow" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1.4"/><rect x="2" y="16" width="7" height="6" rx="1.4"/><rect x="15" y="16" width="7" height="6" rx="1.4"/><path d="M12 8v4m-6.5 4v-4h13v4"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 14a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M7 9h10M7 13h6"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c6-5 9 5 16 0v11c-7 5-10-5-16 0"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2"/></symbol>
+<symbol id="record" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h4"/></symbol>
+<symbol id="plan" viewBox="0 0 24 24"><path d="M3 19h12a4 4 0 0 0 0-8H9a3 3 0 1 1 0-6h11m-3-3 3 3-3 3"/><circle cx="4" cy="19" r="2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 4-3 8-8 11-5-3-8-7-8-11V5Zm-4 9 3 3 5-5"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM11 13 22 2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6m-12 9H3V9h18v9h-3M6 14h12v7H6Zm11-2h1"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m5.5 5.5 13 13"/></symbol>
+</defs></svg>
+<header>
+ <div class="mast">
+  <div class="brand"><svg class="ico"><use href="#logo"/></svg>企微机器人 <span class="small">/</span> 产品设计与落地规划 <span class="chip">第三期</span></div>
+  <div class="row"><span class="mono small">2026.12 · 讨论稿</span><button class="print row" onclick="window.print()" title="打印或另存 PDF" aria-label="打印或另存 PDF"><svg class="ico"><use href="#print"/></svg>打印 / 存为 PDF</button></div>
+ </div>
+ <h1>目标驱动的自主销售</h1>
+ <p class="lead">运营设定成交目标，机器人为每位客户安排下一步。销售只接手需要协商、承诺或人工处理的事项。</p>
+</header>
+<nav aria-label="产品方案章节">
+ <button class="navbtn" data-page="0" aria-pressed="true"><svg class="ico"><use href="#layers"/></svg>系统架构</button>
+ <button class="navbtn" data-page="1"><svg class="ico"><use href="#target"/></svg>目标设计</button>
+ <button class="navbtn" data-page="2"><svg class="ico"><use href="#flow"/></svg>运转流程</button>
+ <button class="navbtn" data-page="3"><svg class="ico"><use href="#chat"/></svg>跟进演示</button>
+ <button class="navbtn" data-page="4"><svg class="ico"><use href="#record"/></svg>策略复盘</button>
+ <button class="navbtn" data-page="5"><svg class="ico"><use href="#flag"/></svg>落地计划</button>
+</nav>
+<main>
+<section class="page on" id="architecture">
+ <div class="section-label"><span class="index">01 / 06</span><h2>一个成交目标，每位客户走不同的路径</h2></div>
+ <p class="subtitle">示例目标：初中体验用户在会员到账后 7 天内首次付费。已经学完的不用催学，明确想买的可以直接看课包。</p>
+ <div class="arch">
+  <figure class="board box">
+   <div class="figurehead"><b>系统架构 · 一人一份跟进计划</b><div class="legend"><span class="row teal"><i class="dot"></i>自主决策</span><span class="row blue"><i class="dot"></i>已有能力</span><span class="row gold"><i class="dot"></i>人工负责</span></div></div>
+   <div class="graph">
+    <div class="three" id="inputs">
+     <div class="node gold"><svg class="ico"><use href="#target"/></svg><b>运营定目标</b><small>人群与期限</small></div>
+     <div class="node blue"><svg class="ico"><use href="#chat"/></svg><b>客户有变化</b><small>对话、学习、订单</small></div>
+     <div class="node blue"><svg class="ico"><use href="#time"/></svg><b>约定到时间</b><small>提醒、承诺到期</small></div>
+    </div>
+    <svg class="join" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M97 0v7q0 8 8 8h390q8 0 8-8V0M300 0v27" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="m294 25 6 7 6-7" fill="currentColor"/></svg>
+    <button class="core node blue" data-layer="0"><span class="mark"><svg class="ico"><use href="#record"/></svg></span><span class="grow"><b>客户档案 · 记住事实</b><small>身份、学情、权益、上次约定</small></span><span class="index">01</span></button>
+    <div class="down"></div>
+    <button class="core node teal" data-layer="1" aria-pressed="true"><span class="mark"><svg class="ico"><use href="#plan"/></svg></span><span class="grow"><b>目标规划 · 选择策略</b><small>按客户顾虑与进度，生成或调整个人计划</small></span><span class="index">02</span></button>
+    <div class="down"></div>
+    <button class="core node blue" data-layer="2"><span class="mark"><svg class="ico"><use href="#shield"/></svg></span><span class="grow"><b>规则引擎 · 发送前把关</b><small>人工接管、客户意愿、时间、次数、权益</small></span><span class="index">03</span></button>
+    <svg class="join" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v26M97 26v-4q0-8 8-8h390q8 0 8 8v4" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="m91 25 6 7 6-7m191 0 6 7 6-7m191 0 6 7 6-7" fill="currentColor"/></svg>
+    <div class="three" id="outcomes">
+     <div class="node blue"><svg class="ico"><use href="#send"/></svg><b>自动执行</b><small>答疑、推课包</small></div>
+     <div class="node teal"><svg class="ico"><use href="#time"/></svg><b>等待或停止</b><small>改约、撤销提醒</small></div>
+     <div class="node gold"><svg class="ico"><use href="#person"/></svg><b>销售接手</b><small>交接原因与待办</small></div>
+    </div>
+    <div class="rail" aria-hidden="true"><span>结果回写 · 重新判断</span></div>
+   </div>
+   <div class="bottomrail" aria-hidden="true"></div>
+   <figcaption class="figcap">点选中间三层，查看职责、示例和不能越过的边界。</figcaption>
+  </figure>
+  <aside class="box inspector" id="layer-info" aria-live="polite"></aside>
+ </div>
+ <div class="hint"><svg class="ico"><use href="#info"/></svg><p><strong>谁决定下一步？</strong> 机器人根据客户进度选动作，规则引擎检查能不能做。同一个提醒只能有一个发送方。主管比较不同策略的付费、耗时与投诉，再决定是否推广。</p></div>
+ <div class="pageend"><span class="small">设计建议，非线上运行图。当前资料范围见「落地计划」。</span><button class="cta" data-page="1">看运营怎么定目标 <svg class="ico"><use href="#arrow"/></svg></button></div>
+</section>
+<section class="page" id="goals">
+ <div class="section-label"><span class="index">02 / 06</span><h2>给机器人定目标，不替它写死步骤</h2></div>
+ <p class="subtitle">主目标是七日首购。下面是客户当下可能需要的四个动作方向，按实际进度选择，不要求依次走完。</p>
+ <div class="grid target-grid">
+  <div class="box">
+   <div class="row between wrap"><h3>初中体验课顾问</h3><span class="badge">配置示意 · 不会发布</span></div>
+   <div class="label top">业务目标 · 七日首次购买标准课程</div><b>试点渠道 · 体验会员到账、尚未购买的初中客户</b>
+   <p class="small">从到账起算 7 天，以目标课包成功支付为准。只纳入可接待、允许触达的客户。到期未购记为未达成，不自动续期催促。</p>
+   <div class="label top">切换客户当前目标，查看机器人的不同安排</div>
+   <div class="goal-picker" aria-label="选择目标">
+    <button class="goal-card" data-goal="0"><span class="radio"></span><span class="grow"><b>完成首次学习</b><small>体验有效，但孩子尚未开始学</small></span></button>
+    <button class="goal-card" data-goal="1"><span class="radio"></span><span class="grow"><b>获得体验反馈</b><small>了解孩子哪里听懂了、哪里还卡住</small></span></button>
+    <button class="goal-card" data-goal="2"><span class="radio"></span><span class="grow"><b>完成意向交接</b><small>有明确需求且客户接受人工沟通</small></span></button>
+    <button class="goal-card" data-goal="3" aria-pressed="true"><span class="radio"></span><span class="grow"><b>自主推进标准课包成交</b><small>明确要购买，无特殊报价或服务要求</small></span></button>
+   </div>
+   <div class="setting">
+    <div class="row between wrap"><strong>每日主动跟进上限</strong><select id="limit" aria-label="每日主动跟进上限"><option value="0">0 轮 · 只答疑</option><option value="1" selected>1 轮</option><option value="2">2 轮</option></select></div>
+    <p>客户主动提问不占营销轮次。上限不是发送目标；客户拒绝、人工接管或时间不合适时，即使有余量也不发。</p>
+   </div>
+  </div>
+  <div class="box" id="goal-result" aria-live="polite"></div>
+ </div>
+ <div class="rolegrid top">
+  <div class="box teal"><div class="topic"><i class="dot"></i>可自动做</div><h3>重复工作交给机器人</h3><p>查学情、找入口、整理沟通摘要、更新待办。先核实事实，未知信息保留为空。</p></div>
+  <div class="box blue"><div class="topic"><i class="dot"></i>满足条件才做</div><h3>只推荐获准的产品</h3><p>核对课包在售、价格、适用年级、家长意愿。未确认购买决策人时只答疑，不向学生催付。</p></div>
+  <div class="box gold"><div class="topic"><i class="dot"></i>必须人工做</div><h3>判断与承诺留给销售</h3><p>特殊优惠、争议、退款、要求真人等，立即暂停自动对话，转交背景和未完成事项。</p></div>
+ </div>
+ <div class="hint"><svg class="ico"><use href="#time"/></svg><p><strong>一天体验结束后，剩下六天做什么？</strong> 体验到期就撤销催学。第 2–6 天只兑现约定或回应新需求，例如周五按约发选课建议；客户沉默不自动追发。满 7 天未购就结束本次目标，未兑现的服务承诺仍须处理。</p></div>
+ <div class="pageend"><span class="small">所有时长、频次与判定口径都是试点建议，可调整。</span><button class="cta" data-page="2">看一次决策怎么走 <svg class="ico"><use href="#arrow"/></svg></button></div>
+</section>
+<section class="page" id="runtime">
+ <div class="section-label"><span class="index">03 / 06</span><h2>每次要行动，都先核对最新情况</h2></div>
+ <p class="subtitle">选择一个事件，沿着高亮分支看处理结果。排进计划不等于一定发送。</p>
+ <div id="flows" class="options" aria-label="选择模拟事件"></div>
+ <div class="grid flowgrid top">
+  <figure class="box board">
+   <div class="figurehead"><b>单次决策流程图</b><span class="legend"><span class="row"><i class="dot"></i>本次路径</span><span>虚线框为分支结果</span></span></div>
+   <div id="flow-chart"></div>
+   <figcaption class="figcap">所有分支都记录结果。新消息、学情或约定到期时，从第一步重新核对。</figcaption>
+  </figure>
+  <aside class="box inspector" id="flow-info" aria-live="polite"></aside>
+ </div>
+ <div class="hint blue"><svg class="ico"><use href="#shield"/></svg><p><strong>冲突时谁优先？</strong> 拒绝营销、已购、人工接管先停止相应的自动任务；其余情况先解决客户眼前的问题，再考虑推进目标。发送前状态变化就撤掉旧安排。停营销不影响客户主动寻求服务。</p></div>
+ <div class="pageend"><span class="small">首购只认支付结果。回复、点击或转人工都不能代替成交。</span><button class="cta" data-page="3">跟一位客户走完全程 <svg class="ico"><use href="#arrow"/></svg></button></div>
+</section>
+<section class="page" id="demo">
+ <div class="section-label"><span class="index">04 / 06</span><h2>家长说“晚上再聊”，下午孩子已经学完了</h2></div>
+ <p class="subtitle">同一位初二家长、同一天。点时间轴看计划怎么变，再切换结局，比较自主成交、转交销售、自然购买和拒绝推荐。</p>
+ <div class="scenario"><strong>选择故事结局</strong><div class="options" id="endings"></div></div>
+ <div class="timeline" id="timeline" aria-label="客户跟进时间轴"></div>
+ <div class="grid sim" aria-live="polite">
+  <div class="box chat">
+   <div class="row chat-top"><span class="mark blue"><svg class="ico"><use href="#person"/></svg></span><div class="grow"><strong>初二家长 · 数学函数</strong><p class="small">企微单聊 · 虚构示例</p></div><span class="chip" id="chat-state"></span></div>
+   <div class="chat-body" id="conversation"></div>
+   <div class="chat-bottom" id="chat-bottom"></div>
+  </div>
+  <aside id="personal-plan" class="box status"></aside>
+ </div>
+ <div class="sim-control"><span class="small">演示使用虚构的客户和商品，不会真实发送消息。</span><button class="outline" id="prev">上一步</button><button class="cta" id="next">下一步</button></div>
+ <div class="hint gold" id="sales-note" aria-live="polite"></div>
+ <div class="pageend"><span class="small">交接以销售确认接手为准；未确认前保留待办，超时提醒负责人。</span><button class="cta" data-page="4">看什么策略值得推广 <svg class="ico"><use href="#arrow"/></svg></button></div>
+</section>
+<section class="page" id="review">
+ <div class="section-label"><span class="index">05 / 06</span><h2>把优秀销售的判断，变成可验证的策略</h2></div>
+ <p class="subtitle">销售标注关键转折，运营提炼适用人群与禁用场景，主管审核后做小范围对照。机器人不能自行发布新策略。</p>
+ <div class="grid scoregrid">
+  <div class="box">
+   <div class="row between wrap"><h3>销售策略卡</h3><span class="badge">示例 · 待审核</span></div>
+   <div class="options top" id="strategies"></div>
+   <div class="top divider" id="strategy-card" aria-live="polite"></div>
+  </div>
+  <figure class="box">
+   <div class="row between wrap"><h3>怎么比较两组结果</h3><span class="chip gold">虚构数据 · 非预测</span></div>
+   <p class="small top">假设每组 1,000 位新客户。对照组沿用现行方式，实验组使用个人计划。每项从零起算，按同一指标比较。</p>
+   <div id="bars" class="chartset top"></div>
+   <figcaption class="small top">示例：每百人节省 80 分钟，首购率高 0.6 个百分点。仅凭这组差异不能认定有效，还要看样本量、波动和投诉。</figcaption>
+  </figure>
+ </div>
+ <div class="box top">
+  <h3 class="headline">一位首购客户，只记一种成交路径</h3>
+  <div class="maprow"><b>通过机器人发的入口购买</b><svg class="ico"><use href="#arrow"/></svg><b class="accent">机器人独立成交</b><p>从机器人专属入口购买目标课包，支付前无人工销售介入。</p></div>
+  <div class="maprow"><b>机器人与销售协作</b><svg class="ico"><use href="#arrow"/></svg><b class="accent blue">辅助成交</b><p>有有效跟进记录，支付前销售已介入。与独立成交同时匹配时，优先记为辅助。</p></div>
+  <div class="maprow"><b>直接购买或来源不清</b><svg class="ico"><use href="#arrow"/></svg><b class="accent gold">其他或未归因</b><p>计入本组七日首购总数，不把功劳直接归给机器人。退款单独追踪。</p></div>
+ </div>
+ <div class="hint"><svg class="ico"><use href="#info"/></svg><p><strong>订单路径回答“谁参与”，对照实验回答“有没有多卖”。</strong> 同渠道、同产品、同期随机分组，客户固定归组，七日内按首购人数去重。未回复、拒绝、转人工也留在原组分母里。另看扣除全额退款后的净首购率。</p></div>
+ <div class="pageend"><span class="small">策略保留版本、适用条件、反例、审核人与停用原因，可随时撤回。</span><button class="cta" data-page="5">看第三期上线条件 <svg class="ico"><use href="#arrow"/></svg></button></div>
+</section>
+<section class="page" id="roadmap">
+ <div class="section-label"><span class="index">06 / 06</span><h2>第三期如何落地：从个人计划到成交验证</h2></div>
+ <p class="subtitle">只规划自主销售。建议用一个渠道、一款标准课包跑完整个七日首购周期。以下为同一项目的工作安排，预计 8–12 周，非正式排期。</p>
+ <div class="box">
+  <div class="sprint blue"><span class="index">第 1–2 周</span><i></i><div><b>产品与销售主管 · 定义目标和授权</b><p>交付目标卡、典型成交与流失案例、可用课包和禁止承诺清单。明确客户拒绝、特殊报价、销售接手时谁负责。</p></div></div>
+  <div class="sprint"><span class="index">第 3–5 周</span><i></i><div><b>产品与研发 · 让个人计划能跟随客户变化</b><p>交付客户计划页、改期与撤销记录、销售接手卡。用脱敏案例回放改约、已学、询价、付款和拒绝，旧计划不得继续发送。</p></div></div>
+  <div class="sprint"><span class="index">第 6–7 周</span><i></i><div><b>运营与质检 · 验证销售判断</b><p>并行生成建议，不触达客户。销售盲评时机、回答依据、后续安排和交接完整性。沉淀策略卡与失败反例，未审核策略不启用。</p></div></div>
+  <div class="sprint gold"><span class="index">第 8–12 周</span><i></i><div><b>业务负责人 · 小范围验证是否值得扩大</b><p>建议从合资格客户中随机抽取 10%，均分为实验与对照组。仅实验组启用自主计划，同时停掉同目的旧提醒。每位客户观察满 7 天；样本不足就延长观察。</p></div></div>
+ </div>
+ <div class="box top">
+  <h3 class="headline">验收：省人力、保转化、少打扰</h3>
+  <div class="measure">
+   <div class="item"><b>效率 · 每百人跟进分钟数</b><p>人工跟进、复核、补救与交接总分钟数 ÷ 入组人数 × 100。建议目标：相比对照组下降至少 20%。</p></div>
+   <div class="item"><b>业务 · 七日首购率</b><p>七日内目标课包首次支付人数 ÷ 全部入组人数。实验前按历史基准定好可接受降幅和样本量，结果达标且投诉、退款未恶化才扩大。</p></div>
+   <div class="item blue"><b>质量 · 每周抽查完整跟进记录</b><p>覆盖成交、流失、沉默、转人工。事实准确、按约沟通、及时撤销旧任务和正确交接全部符合才算通过。建议通过率至少 95%，错例加入每次上线前的检查清单。</p></div>
+   <div class="item gold"><b>停止条件 · 严重错误零容忍</b><p>拒绝后仍营销、虚假报价、重复发权益或人工接管后抢答，任一确认即停用对应策略。投诉与退款同步对照。</p></div>
+  </div>
+ </div>
+ <div class="hint blue"><svg class="ico"><use href="#shield"/></svg><p><strong>出现问题时怎么收回权限？</strong> 暂停新安排，冻结未执行的自动任务。保留客户承诺和已经完成的动作，逐项交回销售；明确由谁续接后才恢复，避免漏跟或重复打扰。</p></div>
+ <details class="box"><summary>依赖与范围：哪些不在本期重新建设？</summary>
+  <p>本期只设计目标、个人计划、动态调整、销售经验、策略实验、成交归因和质量评估。消息收发、客户档案、规则执行、学习与支付记录作为前置条件，不安排基础平台迁移或重建。</p>
+  <p>需要核对实际采用的规则、可用权益和交接负责人。线上扣子画布及启用规则未核实，这里展示产品设计，不代表当前线上行为。若数据不足，相关动作停留在建议态，由销售确认。</p>
+  <p>只使用必要信息，按企业、客户和负责销售隔离。试验保留目标版本、策略、判断依据、动作结果和订单路径，支持复盘。</p>
+ </details>
+ <div class="pageend"><span class="small">周期、比例与验收目标均为讨论建议，需结合实际流量和基准确定。</span><button class="cta" data-page="0">返回架构图 <svg class="ico"><use href="#arrow"/></svg></button></div>
+</section>
+<section class="print-append" id="append"></section>
+</main>
+<footer>洋葱学园 · 企微机器人第三期　/　自主销售讨论稿　·　交互仅作演示，不连接真实客户与业务系统。</footer>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const icon=n=>`<svg class="ico" aria-hidden="true"><use href="#${n}"/></svg>`;
+const solo=window.self===window.top;
+if(solo)document.body.classList.add('solo');
+const mark=(selector,n)=>all(selector).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+const specs=items=>`<dl class="spec">${items.map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+const steps=items=>`<div class="steps">${items.map(([key,value],i)=>`<div class="step"><i>${i+1}</i><div><strong>${key}</strong><p>${value}</p></div></div>`).join('')}</div>`;
+function rail(){
+ const g=$('.graph'),n=$('[data-layer="0"]'),r=$('.rail');
+ if(g.offsetHeight){r.style.top=(n.offsetTop+n.offsetHeight/2)+'px';r.style.bottom='0'}
+}
+function page(n){
+ all('.page').forEach((p,i)=>{p.classList.toggle('on',i===n);p.setAttribute('aria-hidden',String(i!==n))});
+ mark('nav button',n);rail();
+ if(solo)window.scrollTo(0,0);
+}
+all('[data-page]').forEach(b=>b.onclick=()=>page(+b.dataset.page));
+if(window.ResizeObserver)new ResizeObserver(rail).observe($('.graph'));
+window.addEventListener('resize',rail);
+const layers=[
+ ['blue','record','客户档案','客户已经做了什么？','客户的原话、学习完成记录、会员起止时间、订单、负责销售和已有待办。','把已核实事实、客户约定和待确认猜测分开。每条重要信息能回到来源和日期。','初二家长说“今晚七点再聊”。档案记录沟通约定，不把它当成购买意向。','不能用对话猜到账','会员是否生效、是否支付由业务记录确认。不同销售之间不混用聊天和约定。'],
+ ['teal','plan','目标规划','现在做哪一件事？','七日首购目标、客户意愿、已核实的事实、原有待办和审核通过的销售策略。','选出一项下一步：做什么、何时做、为什么、什么情况下自动取消。没有合适动作时可以不发。','原计划 19:00 提醒首次学习。16:20 孩子学完，撤掉提醒，按原约定改为询问体验。','计划不等于授权','仅在获准范围内调整待办、推荐标准课程。不能改价格、自行送会员或承诺效果。'],
+ ['blue','shield','规则引擎','这一步允许执行吗？','待执行计划、最新接待状态、拒绝记录、触达次数、可用权益和已执行记录。','通过才执行；条件变化就改期或取消。记录为什么没发、是否真的送达。任务失败不算完成。','19:00 前销售已接手。即使提醒已排好，也要停发，向销售保留客户约定和沟通摘要。','同一个动作只做一次','新旧两套流程不能同时对同一人执行同一任务。权益到账和客户收到通知分别记录。']
+];
+function layer(i){
+ const [c,ic,name,q,input,output,example,limit,why]=layers[i];
+ mark('[data-layer]',i);let el=$('#layer-info');el.className='box inspector '+c;
+ el.innerHTML=`<div class="row"><span class="mark big">${icon(ic)}</span><div><div class="tagline">0${i+1}　${name}</div><h3>${q}</h3></div></div>`+
+ `<div class="divider">${specs([['依据',input],['给出什么',output],['例子',example]])}</div><div class="note"><strong>${limit}</strong><p>${why}</p></div>`;
+}
+all('[data-layer]').forEach(b=>b.onclick=()=>layer(+b.dataset.layer));
+const goals=[
+ {title:'让孩子完成第一节体验课',trigger:'权益已到账，且本次体验还没有有效学习记录。',proof:'在真实有效期内，学习记录显示完成一节指定体验课。只打开页面不算。',time:'会员实际到期前',move:'给出匹配的课程入口',answer:'只在家长询问时提供入口，后台照常检查学习结果。',again:'如仍未学习，只在允许时段内按需提醒。',exit:'已完成、已过期或已经购买，立即取消“未学习”提醒。'},
+ {title:'获得一条明确的体验反馈',trigger:'孩子已完成体验内容，家长愿意沟通。',proof:'客户明确说出体验感受或具体困难，保留原话。“收到”“谢谢”不算认可。',time:'完成首学后 24 小时内',move:'围绕已学内容询问感受',answer:'等待客户主动反馈；不新增邀请评价的消息。',again:'没回复不代表不满意；有明确约定再按约跟进。',exit:'已反馈就结束。操作困难先答疑；投诉、退款或要求人工时转交。'},
+ {title:'把有效购买需求交给销售',trigger:'客户明确表达购买需求并同意销售接手。单纯问价不直接等同购买。',proof:'指定销售已确认接手，收到需求、顾虑和承诺。发出通知不等于交接完成。',time:'客户同意后立即发起',move:'按客户同意的方式确认交接',answer:'仅处理客户主动提出的交接请求；不主动营销。',again:'交接待确认期间不再催客户，由负责人处理超时待办。',exit:'发起交接即暂停自动对话。已购转入服务，客户拒绝营销则撤掉销售跟进。'},
+ {title:'让准备购买的家长直接完成首购',trigger:'家长明确询问如何购买，年级与标准课包匹配，没有特殊报价或服务要求。',proof:'到账后 7 天内，目标课包有首次支付成功记录。发出购买入口、打开页面和提交未付订单均不算成交。',time:'会员到账后 7 天内',move:'核实在售价格，再提供购买入口',answer:'只回应家长的购买咨询，按核准的价格和产品说明答疑，不主动催单。',again:'发过入口不自动催单。家长约好稍后再看时才按约提醒。',exit:'支付即停推，转入服务。价格不一致、要求折扣或想找真人时交销售。到第 7 天未购则结束。'}
+];
+let goalIndex=3;
+function goal(i){
+ goalIndex=i;mark('[data-goal]',i);const g=goals[i],n=+$('#limit').value;
+ const policy=n===0?g.answer:i===2?g.again:(n===1?'当天已主动联系过就不再主动发。':'第二轮须有新理由或明确约定。')+g.again;
+ $('#goal-result').innerHTML=`<div class="row between wrap"><span class="chip">${icon('target')}计划预览</span><span class="small">${g.time}</span></div><h3 class="top">${g.title}</h3>
+ <div class="divider">${specs([['什么时候开始',g.trigger],['用什么证明达成',g.proof]])}</div>
+ <div class="label top">机器人会怎么安排</div>${steps([['核对当前状态','检查客户意愿、人工接管、到账和最近完成的动作。'],[n?g.move:'不主动发起沟通',policy],['停止或交接',g.exit]])}`;
+}
+all('[data-goal]').forEach(b=>b.onclick=()=>goal(+b.dataset.goal));$('#limit').onchange=()=>goal(goalIndex);
+const routes=[
+ ['主动求购',6,'19:06 · “这个课怎么买？”','已确认是家长，想买初二数学标准课，无特殊报价要求。','跳过催学与体验回访','核对在售课包、年级和价格后，回复购买入口。已撤销旧回访，未付款不算达成。','下一次判断看订单','支付成功立刻停止推课。价格不一致或要求特殊折扣时转销售。'],
+ ['到点提醒',6,'19:00 · 还没开始学习','家长同意晚上提醒，权益有效，今天还有主动触达余量。','只发一次课程入口','发送后等待学习结果。送达记录只说明发了消息，不代表客户已经学完。','是否真的开始学习','有新的学习记录就更新进度，到期仍未学则记为未达成。'],
+ ['已完成首学',2,'16:20 · 学习任务完成','系统收到首节课程完成记录，原计划晚上提醒家长开始学习。','撤销旧提醒','将首学记为达成。只有已启用下一目标且客户同意时，才另排体验反馈。','旧任务不能再发','即使旧提醒进入等待发送列表，最终发出前也要重新检查。'],
+ ['暂时改约',4,'10:25 · “今晚七点再聊”','客户没有拒绝沟通，但明确表示现在不方便。','取消原定白天提醒','保留约定，19:00 再检查学情和接待状态。若此时不允许触达，不强行补发。','尊重沟通时间','约定是重新检查的时点，不是无条件发送的指令。'],
+ ['要求人工',1,'客户说“找老师跟我说”','客户明确要求人工，或者销售已主动介入。','停止自动回复，发起交接','交接内容包括具体诉求、已经执行的动作和待兑现承诺。销售确认前保留待办。','需要人工确认接手','不能把提醒发出当成交接完成。由销售决定是否恢复机器人。'],
+ ['拒绝营销',1,'客户说“不要再推课了”','客户明确拒绝营销。','停止相关营销任务','取消未发出的推课和营销跟进，保存拒绝范围。用户后续主动咨询时仍可解答服务问题。','不借答疑继续营销','不能因为客户再次发消息就自动解除拒绝。'],
+ ['已付费',1,'订单已支付成功','付款事实优先于此前的购买意向和未发出的营销安排。','终止原销售目标','撤销重复推荐与催付，按业务要求转入已购服务或交接；其他销售会话也应复核。','已购不等于完成首学','分别记录付费和学习结果，避免把两种成功混算。'],
+ ['缺少依据',3,'未查到当前在售价格','家长询价，系统里只有上个月的活动介绍。','不猜价格，不发过期活动','告诉家长需要核对，交给销售确认本次报价。保留客户原话和已看过的产品。','旧话术不能替代真实报价','不能因为销售曾经给过优惠，就默认这次也能给。'],
+ ['赠送失败',5,'系统未能确认会员到账','已有权益发放流程返回失败或暂时无法确认。','不说“已赠送”','先核对到账情况，状态未明不重复赠送。不能确认就交给人工核实。','保留待核实任务','先有真实发放结果，再生成通知。客户没有权益时不安排催学。']
+];
+const flowNodes=[
+ ['收到新事件','消息、行为或时间到达','','',''],
+ ['还能自动推进吗？','意愿、接待人、支付状态','否','停发或交接','保留原因和未完成约定'],
+ ['当前任务完成了吗？','查业务记录，核对有效期','已完成','完成并撤旧任务','按主目标重新判断'],
+ ['有合适的策略吗？','匹配诉求、进度和已审策略','没有','等待或请销售确认','不猜测、不随意承诺'],
+ ['现在适合执行吗？','约定、时间、次数、权限','不适合','改期或等待','只保留有效待办'],
+ ['执行结果已确认？','发送、发放或交接结果','未确认','核实或请人处理','不重复做，不提前承诺'],
+ ['记录动作，等待反馈','业务目标单独判定','','','']
+];
+function route(i){
+ mark('#flows button',i);const [label,stop,title,reason,action,body,note,extra]=routes[i];
+ $('#flow-chart').innerHTML=flowNodes.map(([q,sub,branch,end,desc],n)=>{
+  const on=n<=stop,side=n===stop&&n<flowNodes.length-1;
+  return `<div class="flowline"><div class="node ${on?'hit':''}"><b>${q}</b><small>${sub}</small></div>${branch?`<div class="linkR ${side?'hitlink':''}"><span>${branch}</span></div><div class="result node ${side?'hit':''}"><b>${end}</b><small>${desc}</small></div>`:'<div></div><div></div>'}</div>`+
+  (n<flowNodes.length-1?`<div class="flowline"><div class="down ${n<stop?'hitlink':''}"><span>${['核对','允许','未完成','选出动作','可以','已确认'][n]}</span></div></div>`:'');
+ }).join('');
+ $('#flow-info').innerHTML=`<div class="row"><span class="chip">事件推演</span><strong>${label}</strong></div><div class="example">${title}<p>${reason}</p></div><div class="divider">${specs([['机器人怎么做',`<b>${action}</b>`],['后续安排',body]])}</div><div class="note"><strong>${note}</strong><p>${extra}</p></div>`;
+}
+function makeOptions(id,labels,fn){
+ const parent=$(id);parent.innerHTML=labels.map(t=>`<button class="option">${t}</button>`).join('');
+ Array.from(parent.children).forEach((b,i)=>b.onclick=()=>fn(i));
+}
+makeOptions('#flows',routes.map(r=>r[0]),route);
+const strategies=[
+ ['担心坚持','孩子已完成首课，家长明确担心后续坚持。','先了解时间安排，提出一周两次、每次一小节的建议，请家长判断是否可行。','提出可执行的安排，比再次介绍课程更能回应这位家长。','家长已要求老师接手、明确拒绝或没有学习记录时，不套用这段建议。'],
+ ['直接求购','家长指定了课程，主动问怎么买。','核实购买人、年级、课程、价格，直接给对应的购买入口，无需再走体验回访。','客户已做选择，重复摸底或催学只会增加步骤。','价格不一致、特殊折扣、要求保证分数或无匹配商品，交给销售处理。'],
+ ['暂时没空','家长明确说现在不方便，并给了下次联系时间。','撤销原提醒，只保留一次约定。到点前重新看学情、订单和接待人，内容随实际变化。','保留客户约定，不必由销售再记一次，也不会重复提醒。','没有约定不擅自补时间；已拒绝、已购、转人工时停止原销售任务。']
+];
+function strategy(i){
+ mark('#strategies button',i);
+ const [,who,action,why,stop]=strategies[i];
+ const experiment=['对比常规答疑和一起定学习安排，看七日首购与拒绝率。','对比现行人工发卡和机器人直接发卡，看首购与人工耗时。','对比销售手动记约和自动改期，看守约率与重复打扰次数。'][i];
+ $('#strategy-card').innerHTML=specs([['适用条件',who],['推荐做法',action],['为什么选它',why],['不能用的时候',stop],['如何单独验证',experiment+'每次只改这一项。']]);
+}
+makeOptions('#strategies',strategies.map(s=>s[0]),strategy);
+const examples=[['每百名客户 · 人工跟进分钟数',400,320,500,''],['七日首购率',8,8.6,10,'%'],['每千名客户 · 有效投诉人数',2,2,4,'']];
+$('#bars').innerHTML=examples.map(([label,a,b,max,unit])=>`<div><div class="label">${label}</div>${[a,b].map((v,i)=>`<div class="barline ${i?'teal':'blue'}"><span>${i?'实验组':'对照组'}</span><div class="track"><span class="fill" style="width:${v/max*100}%"></span></div><b>${v}${unit}</b></div>`).join('')}</div>`).join('');
+const base=[
+ ['09:00','到账','体验待学','系统确认：1 天体验会员已到账，明早 09:00 到期。','孩子初二，数学函数这块不太好。','体验会员已经开通了。可以先从“一次函数入门”开始，我把入口发给您。','已知薄弱点，不再重复问科目','帮助孩子完成首节体验课。今天只安排一次后续主动沟通。','原计划','14:00 检查学习情况','待核对','明早 09:00 核实到期结果','先查会员是否到账，再发入口。销售不用逐个查权益和年级。'],
+ ['10:25','改约','等待约定','家长新增一条沟通偏好。','我白天在上班，今晚七点再聊，先不要打电话。','好的，晚上七点在微信上聊，我不打电话。','把客户约定写入待办','时间和方式都变了。保留首学目标，取消白天的主动提醒，禁用电话跟进。','已撤销','14:00 发未学提醒','已改期','19:00 仅用企微，发前重查进度','机器人记住时间和沟通方式。许诺的事进入计划，不靠销售手记。'],
+ ['16:20','学完','首学达成','学习记录：孩子已完成“一次函数入门”。','','','取消催学，保留沟通约定','孩子已完成首课。七日首购尚未达成，但不能直接催付。先在约定时间了解体验。','已撤销','19:00 提醒开始学习','新安排','19:00 先核对，再询问体验','销售不用反复查看学情，也不必手动取消过时的提醒。'],
+ ['19:00','反馈','跟进体验','当前仍为机器人接待，今日主动沟通余量 1 轮。','','看到孩子已经学完一次函数入门了。孩子觉得讲解能跟上吗？有没有哪一步还不太明白？','不再提醒“开始学习”','按约定询问真实体验，没有直接催付。今天已用完主动跟进余量，等待客户回复。','已完成','19:00 按约询问体验','等待','客户主动反馈，不再加发','这一次自动跟进同时兑现了约定、避免重复打扰。未回复不代表不满意。']
+];
+const offer=['19:06','求购','等待支付','确认家长身份、课程在售、示例价 199 元，尚未购买。','孩子能跟上，初二数学标准课怎么买？','初二数学标准课现在是 199 元。您可以在这张课程卡里核对内容和有效期，合适再下单。','家长主动求购，直接给购买入口','这是对家长提问的回复，不另发营销消息。核对了年级、在售商品和当前价格，再发对应课程卡。','已撤销','继续询问体验','已回复','初二数学标准课 · 购买入口','核对产品、查价、发入口都由机器人完成。后续没有约定就不催单。'];
+const endings=[
+ ['人工接手','19:06','转交','等待销售','客户明确希望真人接手。','孩子说听得懂。我担心他坚持不下来，能让老师在微信上跟我聊聊吗？','','停止自动对话，发出交接待办','记录正向反馈和真实顾虑。交接未确认前不计成功，超时提醒销售负责人。','已停止','自动推荐和后续营销','待确认','销售在企微接手，不能致电','交接摘要：初二数学，一次函数首课已完成；孩子能跟上，家长担心坚持。家长要求微信联系，已约定不打电话。建议先讨论学习安排，不重复核对身份。'],
+ ['自然购买','19:06','已购','已转服务','订单确认已支付，家长从商城自行购买。','','','终止购买推进任务','计入七日首购，但没有机器人购买入口记录，记作其他来源。保留不打电话的约定。','已撤销','营销推荐与未付提醒','转服务','核对开通状态与后续服务归属','不再让销售重复催单。不能仅凭先后顺序，就把这笔订单归因给机器人。'],
+ ['拒绝推荐','19:06','停发','营销已停','客户更新了联系意愿。','谢谢，暂时不用再给我推荐课程了。','好的，已停止课程推荐。有使用问题时，您可以随时在这里问我。','记录拒绝范围，取消营销','尊重拒绝，不启动挽回流程，不更换销售继续推课。后续仅处理客户主动发起的服务请求。','已取消','所有待发的营销任务','保留','拒绝记录与必要服务入口','销售无需接手继续营销。客户明确拒绝不是需要重新攻克的销售异议。'],
+ ['自主成交','19:12','已购','已转服务','确认从机器人发出的课程卡成功付款，期间无人工介入。','','','七日首购达成，停止营销','这笔订单记为机器人独立成交。只认实际支付，不把发卡当作成交；课程开通还需另行核实。','已撤销','购买提醒、体验回访','转服务','确认课程开通，保留不打电话的约定','销售无需再查付款、停催或重复登记。独立成交是一种订单路径，额外多卖了多少仍要看对照组。']
+];
+let moment=2,ending=3;
+const story=i=>[...base,...(i===3?[offer]:[]),endings[i].slice(1)];
+function demo(pos,branch=ending){
+ ending=branch;moment=pos;const journey=story(ending),last=journey.length-1;
+ mark('#endings button',ending);
+ $('#timeline').style.gridTemplateColumns=`repeat(${journey.length},minmax(0,1fr))`;
+ $('#timeline').innerHTML=journey.map(([t,name],j)=>`<button class="stop ${j<pos?'past':''}" aria-pressed="${j===pos}" data-at="${j}"><i>${j<pos?'✓':j+1}</i><span class="mono">${t}</span><span>${name}</span></button>`).join('');
+ all('[data-at]').forEach(b=>b.onclick=()=>demo(+b.dataset.at));
+ const [time,name,state,event,customer,reply,title,why,s1,v1,s2,v2,sales]=journey[pos];
+ $('#chat-state').textContent=state;
+ $('#conversation').innerHTML=`<div class="event">${time}　${event}</div>`+
+ (customer?`<div><div class="label">家长</div><div class="bubble">${customer}</div></div>`:'')+
+ (reply?`<div style="display:grid"><div class="label" style="text-align:right">机器人</div><div class="bubble me">${reply}</div></div>`:`<div class="hint blue">${icon('stop')}<p><strong>此刻不发消息</strong><br>${pos===2?'家长约好晚上再聊，后台只改待办。':branch===0?'暂停机器人回复，把客户诉求交给销售。':'停止销售触达，避免客户已购仍被催付。'}</p></div>`);
+ $('#chat-bottom').textContent=pos===0?'体验期按实际到账时间计算。':'持续有效的约定：只用企微联系，不打电话。';
+ const recheck=pos===last?['销售确认接手；未确认则提醒负责人。','开通状态有变更时，由服务流程处理。','仅响应客户主动提出的服务问题。','确认开通结果后由服务人员跟进，若退款则更新净首购结果。'][branch]:['客户回复、学习状态变化或原计划到点。','出现学习记录或到约定时间，谁先发生就先检查。','19:00 再查客户意愿、接待人和当天触达轮次。','客户回复、订单变化或体验到期。','等待付款结果或客户提问。到七日截止仍未付款则结束。'][pos];
+ $('#personal-plan').innerHTML=`<div class="row between"><span class="tagline">个人跟进计划</span><span class="mono small">0${pos+1} / 0${journey.length}</span></div><h3>${title}</h3><p>${why}</p><div class="divider"><div class="label">待办变化</div><div class="task"><span class="chip ${pos?'gold':'blue'}">${s1}</span>${pos&&pos!==3?`<s>${v1}</s>`:v1}</div><div class="task" style="margin-top:10px"><span class="chip">${s2}</span>${v2}</div></div><div class="side-note"><span class="label">下一次检查</span><p>${recheck}</p></div>`;
+ $('#sales-note').innerHTML=icon('person')+`<p><strong>${pos===4&&branch===0?'给销售的交接卡':'销售少做了什么？'}</strong> ${sales}</p>`;
+ $('#prev').disabled=!pos;$('#next').textContent=pos===last?'从头推演':'下一步 →';
+}
+makeOptions('#endings',endings.map(e=>e[0]),i=>demo(story(i).length-1,i));$('#prev').onclick=()=>demo(Math.max(moment-1,0));$('#next').onclick=()=>demo((moment+1)%story(ending).length);
+$('#append').innerHTML=`<div class="section-label"><span class="index">附录</span><h2>完整推演 · 一份计划与四种结局</h2></div><p class="subtitle">聊天和时间为虚构示例，19:06 后按客户实际行为分支。</p>`+
+ [...base,offer,...endings.map(e=>e.slice(1))].map((d,i)=>`<div class="maprow"><b>${d[0]} · ${i<5?d[1]:endings[i-5][0]}</b><span>${d[6]}</span><p>${d[7]}</p></div>`).join('')+
+ `<div class="hint">${icon('person')}<p>${endings[0].at(-1)}</p></div><h3 class="top">资料说明</h3><p class="small">${all('details p').map(p=>p.textContent).join(' ')}</p>`;
+layer(1);goal(3);route(0);demo(2);strategy(0);page(0);
+window.addEventListener('beforeprint',rail);window.addEventListener('afterprint',rail);
+</script>
+</body>
+</html>
